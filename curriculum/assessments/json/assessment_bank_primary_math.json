@@ -1,0 +1,129 @@
+{
+  "assessment_bank_id": "primary_math_y1_t1",
+  "subject": "Mathematics",
+  "year": 1,
+  "term": 1,
+  "description": "Assessment bank for Primary Year 1 Mathematics Term 1",
+  "items": [
+    {
+      "item_id": "math_y1_t1_item1",
+      "type": "multiple_choice",
+      "question": "How many apples are there? [Image of 3 apples]",
+      "options": ["2", "3", "4", "5"],
+      "correct_answer": "3",
+      "blooms_level": "Remember",
+      "difficulty": "easy",
+      "tags": ["counting", "numbers"]
+    },
+    {
+      "item_id": "math_y1_t1_item2",
+      "type": "multiple_choice",
+      "question": "Which number comes after 5?",
+      "options": ["4", "5", "6", "7"],
+      "correct_answer": "6",
+      "blooms_level": "Remember",
+      "difficulty": "easy",
+      "tags": ["number_sequence"]
+    },
+    {
+      "item_id": "math_y1_t1_item3",
+      "type": "fill_in_blanks",
+      "question": "2 + 3 = ____",
+      "correct_answer": "5",
+      "blooms_level": "Understand",
+      "difficulty": "easy",
+      "tags": ["addition"]
+    },
+    {
+      "item_id": "math_y1_t1_item4",
+      "type": "true_false",
+      "question": "4 - 1 = 3",
+      "correct_answer": "true",
+      "blooms_level": "Understand",
+      "difficulty": "easy",
+      "tags": ["subtraction"]
+    },
+    {
+      "item_id": "math_y1_t1_item5",
+      "type": "short_answer",
+      "question": "Write the number for 'seven'",
+      "correct_answer": "7",
+      "blooms_level": "Remember",
+      "difficulty": "easy",
+      "tags": ["number_words"]
+    }
+  ],
+  "rubrics": {
+    "short_answer": {
+      "criteria": [
+        {
+          "name": "Correctness",
+          "description": "The answer is numerically correct.",
+          "levels": [
+            {
+              "level": "Excellent",
+              "score": 2,
+              "description": "Answer is correct and well-presented."
+            },
+            {
+              "level": "Partially Correct",
+              "score": 1,
+              "description": "Answer is partially correct or has minor errors."
+            },
+            {
+              "level": "Incorrect",
+              "score": 0,
+              "description": "Answer is incorrect or missing."
+            }
+          ]
+        }
+      ]
+    },
+    "problem_solving": {
+      "criteria": [
+        {
+          "name": "Understanding",
+          "description": "Demonstrates understanding of the problem.",
+          "levels": [
+            {
+              "level": "Excellent",
+              "score": 3,
+              "description": "Shows complete understanding of the problem."
+            },
+            {
+              "level": "Satisfactory",
+              "score": 2,
+              "description": "Shows partial understanding of the problem."
+            },
+            {
+              "level": "Needs Improvement",
+              "score": 1,
+              "description": "Shows little understanding of the problem."
+            }
+          ]
+        },
+        {
+          "name": "Solution",
+          "description": "Provides a correct solution.",
+          "levels": [
+            {
+              "level": "Excellent",
+              "score": 3,
+              "description": "Solution is complete and correct."
+            },
+            {
+              "level": "Satisfactory",
+              "score": 2,
+              "description": "Solution is partially correct."
+            },
+            {
+              "level": "Needs Improvement",
+              "score": 1,
+              "description": "Solution is incorrect or missing."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
