@@ -1,0 +1,108 @@
+scene_id: vr_anatomy_lab
+scene_name: Virtual Anatomy Laboratory
+version: 1.0
+target_grades: [5, 9] # Primary 5 and SSS1
+learning_objectives:
+  - Identify major organs of the human body
+  - Understand basic functions of key organs
+  - Explore relationships between body systems
+
+compatibility:
+  - google_cardboard
+  - webxr
+  - oculus_quest
+  - htc_vive
+
+performance_targets:
+  target_fps: 60
+  max_triangles: 50000
+  max_texture_size: 2048x2048
+  supported_platforms: [android, ios, web]
+
+assets:
+  - type: 3d_model
+    id: human_torso
+    format: gltf
+    polycount: 25000
+    textures: [diffuse, normal, specular]
+    download_url: https://example.com/assets/human_torso.gltf
+    placeholder_url: https://example.com/placeholders/human_torso_placeholder.gltf
+
+  - type: 3d_model
+    id: heart
+    format: gltf
+    polycount: 8000
+    textures: [diffuse, normal]
+    download_url: https://example.com/assets/heart.gltf
+
+  - type: 3d_model
+    id: lungs
+    format: gltf
+    polycount: 7000
+    textures: [diffuse, normal]
+    download_url: https://example.com/assets/lungs.gltf
+
+  - type: audio
+    id: narration_heart
+    format: mp3
+    duration: 30
+    language: en
+    download_url: https://example.com/audio/heart_narration.mp3
+
+interactions:
+  - id: select_organ
+    type: gaze_and_click
+    description: User looks at an organ and clicks to select it
+    feedback: Organ highlights and information panel appears
+
+  - id: rotate_organ
+    type: drag
+    description: User can rotate selected organ for closer examination
+    feedback: Organ rotates smoothly based on controller movement
+
+  - id: system_view
+    type: button_press
+    description: Button to toggle between system view and full body view
+    feedback: View transitions smoothly between focused system and full body
+
+accessibility:
+  - subtitles: true
+    language: en
+  - color_blind_mode: true
+    palettes: [protanopia, deuteranopia, tritanopia]
+  - audio_descriptions: true
+  - font_size: [medium, large, x-large]
+
+narrative_script:
+  - sequence: 1
+    audio: narration_intro
+    text: "Welcome to the virtual anatomy lab. Let's explore the human body."
+    duration: 10
+
+  - sequence: 2
+    audio: narration_heart
+    text: "This is the heart, which pumps blood throughout your body."
+    duration: 8
+    highlight: heart
+
+  - sequence: 3
+    audio: narration_lungs
+    text: "These are the lungs, which help you breathe oxygen."
+    duration: 8
+    highlight: lungs
+
+build_requirements:
+  engine: unity
+  unity_version: 2021.3.10f1
+  render_pipeline: URP
+  xr_plugins: [OpenXR, Oculus]
+  required_scripts: [ObjectManipulator.cs, XRGazeInteractor.cs]
+  third_party_assets: [TextMeshPro, XR Interaction Toolkit]
+
+testing_checklist:
+  - [ ] Performance test on target mobile device (60fps)
+  - [ ] Google Cardboard compatibility test
+  - [ ] All interactions work correctly
+  - [ ] Accessibility features functional
+  - [ ] Audio and subtitles synchronized
+  - [ ] No visual glitches or clipping

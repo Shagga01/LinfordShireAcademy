@@ -1,0 +1,102 @@
+scene_id: vr_theatre_stage
+scene_name: Virtual Theatre Stage
+version: 1.0
+target_grades: [9, 11] # JSS3 and SSS2
+learning_objectives:
+  - Understand stage layout and terminology (proscenium, apron, wings, etc.)
+  - Explore different theatrical genres (drama, comedy, tragedy)
+  - Identify elements of set design, lighting, and sound
+  - Experience being both an actor and audience member in VR
+
+compatibility:
+  - google_cardboard
+  - webxr
+  - oculus_quest
+  - htc_vive
+
+performance_targets:
+  target_fps: 60
+  max_triangles: 40000
+  max_texture_size: 2048x2048
+  supported_platforms: [android, ios, web, standalone]
+
+assets:
+  - type: environment
+    id: theatre_stage
+    format: gltf
+    polycount: 30000
+    textures: [diffuse, normal, specular]
+    download_url: https://example.com/assets/theatre_stage.gltf
+
+  - type: 3d_model
+    id: stage_props
+    format: gltf
+    polycount: 10000
+    textures: [diffuse, normal]
+    download_url: https://example.com/assets/stage_props.gltf
+
+  - type: audio
+    id: audience_applause
+    format: mp3
+    duration: 15
+    download_url: https://example.com/audio/applause.mp3
+
+  - type: audio
+    id: drama_music
+    format: mp3
+    duration: 120
+    download_url: https://example.com/audio/drama_music.mp3
+
+interactions:
+  - id: switch_view
+    type: button_press
+    description: Switch between actor view (on stage) and audience view (in seats)
+    feedback: Camera teleports to the selected view
+
+  - id: control_lighting
+    type: slider
+    description: Adjust stage lighting intensity and color
+    feedback: Stage lighting changes in real-time
+
+  - id: play_sound_effect
+    type: button_press
+    description: Trigger sound effects (applause, thunder, etc.)
+    feedback: Sound plays and visual feedback on button
+
+accessibility:
+  - subtitles: true
+    language: en
+  - audio_descriptions: true
+  - font_size: [medium, large, x-large]
+
+narrative_script:
+  - sequence: 1
+    audio: narration_intro
+    text: "Welcome to the virtual theatre. You can experience the stage from both the actor's and audience's perspective."
+    duration: 10
+
+  - sequence: 2
+    audio: narration_stage_parts
+    text: "This is the proscenium stage. The area in front of the curtain is called the apron."
+    duration: 8
+    highlight: stage_apron
+
+  - sequence: 3
+    audio: narration_lighting
+    text: "Stage lighting can set the mood of a scene. Try adjusting the lights using the control panel."
+    duration: 10
+    highlight: lighting_control
+
+build_requirements:
+  engine: unity
+  unity_version: 2021.3.10f1
+  render_pipeline: URP
+  xr_plugins: [OpenXR, Oculus]
+  required_scripts: [ViewSwitcher.cs, LightingController.cs, SoundEffectPlayer.cs]
+
+testing_checklist:
+  - [ ] View switching works without lag
+  - [ ] Lighting controls respond immediately
+  - [ ] Sound effects play correctly
+  - [ ] Performance maintained in both actor and audience views
+  - [ ] All interactive elements are clearly labeled

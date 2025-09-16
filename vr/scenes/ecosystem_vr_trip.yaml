@@ -1,0 +1,102 @@
+scene_id: vr_ecosystem_trip
+scene_name: Virtual Ecosystem Exploration
+version: 1.0
+target_grades: [3, 7] # Primary 3 and JSS1
+learning_objectives:
+  - Identify components of a forest ecosystem
+  - Understand producer-consumer-decomposer relationships
+  - Explore food chains and food webs
+  - Recognize adaptations of plants and animals
+
+compatibility:
+  - google_cardboard
+  - webxr
+
+performance_targets:
+  target_fps: 30 # Lower target for complex outdoor scenes on mobile
+  max_triangles: 30000
+  max_texture_size: 1024x1024
+  supported_platforms: [android, ios, web]
+
+assets:
+  - type: environment
+    id: forest_environment
+    format: gltf
+    polycount: 20000
+    textures: [diffuse, normal]
+    download_url: https://example.com/assets/forest.gltf
+
+  - type: 3d_model
+    id: deer
+    format: gltf
+    polycount: 5000
+    textures: [diffuse]
+    download_url: https://example.com/assets/deer.gltf
+
+  - type: 3d_model
+    id: oak_tree
+    format: gltf
+    polycount: 8000
+    textures: [diffuse, normal]
+    download_url: https://example.com/assets/oak_tree.gltf
+
+  - type: audio
+    id: forest_ambience
+    format: mp3
+    duration: 180
+    loop: true
+    download_url: https://example.com/audio/forest_ambience.mp3
+
+interactions:
+  - id: explore_mode
+    type: teleport
+    description: User can teleport to predefined points in the forest
+    feedback: Visual marker shows teleport destination
+
+  - id: observe_organism
+    type: gaze_and_click
+    description: User can look at an organism and click to learn about it
+    feedback: Information panel appears with details about the organism
+
+  - id: food_chain_demo
+    type: button_press
+    description: Button to visualize food chain connections between organisms
+    feedback: Lines appear connecting organisms in a food chain
+
+accessibility:
+  - subtitles: true
+    language: en
+  - color_blind_mode: true
+  - audio_descriptions: true
+
+narrative_script:
+  - sequence: 1
+    audio: narration_intro
+    text: "Welcome to the forest ecosystem. Look around to discover plants and animals."
+    duration: 10
+
+  - sequence: 2
+    audio: narration_producers
+    text: "Trees and plants are producers. They make their own food using sunlight."
+    duration: 8
+    highlight: oak_tree
+
+  - sequence: 3
+    audio: narration_consumers
+    text: "Deer are consumers. They eat plants to get energy."
+    duration: 8
+    highlight: deer
+
+build_requirements:
+  engine: unity
+  unity_version: 2021.3.10f1
+  render_pipeline: URP
+  xr_plugins: [OpenXR]
+  required_scripts: [TeleportationController.cs, ObjectInfoDisplay.cs]
+
+testing_checklist:
+  - [ ] Performance test on Google Cardboard (30fps)
+  - [ ] Teleportation works smoothly
+  - [ ] All information panels display correctly
+  - [ ] Food chain visualization is clear
+  - [ ] Audio ambiance loops properly
