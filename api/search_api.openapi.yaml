@@ -1,0 +1,144 @@
+openapi: 3.0.0
+info:
+  title: LinfordShire Academy Search API
+  description: API for semantic search and retrieval using DeepSeek and vector database.
+  version: 1.0.0
+
+servers:
+  - url: https://api.linfordshire.academy/v1
+    description: Production server
+
+paths:
+  /search:
+    post:
+      summary: Perform a search query
+      description: Search across curriculum content, external resources, and personas.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Successful search
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /index:
+    post:
+      summary: Index new content
+      description: Add new content to the vector database for searching.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndexRequest'
+      responses:
+        '201':
+          description: Content indexed successfully
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    SearchRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          description: The search query string.
+        strategy:
+          type: string
+          enum: [semantic, keyword, hybrid]
+          default: hybrid
+          description: The search strategy to use.
+        limit:
+          type: integer
+          default: 10
+          description: Maximum number of results to return.
+        filters:
+          type: object
+          description: Filters to apply to the search (e.g., subject, grade).
+          properties:
+            subject:
+              type: string
+            grade:
+              type: string
+            blooms_level:
+              type: string
+
+    SearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResult'
+        total_count:
+          type: integer
+          description: Total number of results found.
+        search_time_ms:
+          type: integer
+          description: Time taken for the search in milliseconds.
+
+    SearchResult:
+      type: object
+      properties:
+        id:
+          type: string
+        content:
+          type: string
+        score:
+          type: number
+          description: The similarity score of the result.
+        metadata:
+          type: object
+          properties:
+            subject:
+              type: string
+            grade:
+              type: string
+            topic:
+              type: string
+            source:
+              type: string
+              enum: [curriculum, external, persona]
+
+    IndexRequest:
+      type: object
+      required:
+        - content
+        - metadata
+      properties:
+        content:
+          type: string
+          description: The text content to index.
+        metadata:
+          type: object
+          description: Metadata associated with the content.
+          properties:
+            subject:
+              type: string
+            grade:
+              type: string
+            topic:
+              type: string
+            blooms_level:
+              type: string
+            source_type:
+              type: string
+              enum: [curriculum, external, persona]
+            source_id:
+              type: string

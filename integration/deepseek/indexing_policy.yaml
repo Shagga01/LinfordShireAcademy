@@ -1,0 +1,100 @@
+# DeepSeek Indexing Policy for LinfordShire Academy
+version: 1.0
+description: "Indexing policy for curriculum content, external resources, and retrieval settings."
+
+indexing_sources:
+  - name: curriculum_content
+    type: internal
+    paths:
+      - "../curriculum/schemes_of_work/csv/*.csv"
+      - "../curriculum/lessons/json/**/*.json"
+      - "../curriculum/assessments/json/*.json"
+    update_frequency: daily
+    priority: high
+
+  - name: external_resources
+    type: external
+    urls:
+      - "https://www.google.com/arts/culture/"
+      - "https://www.youtube.com/playlist?list=PL_c9BZzLwBRK0Pc28IdvPQizD2mJlGIDR" # Example YouTube Kids playlist
+      - "https://www.khanacademy.org/"
+    update_frequency: weekly
+    priority: medium
+
+  - name: ai_personae
+    type: internal
+    paths:
+      - "../personae/*.md"
+    update_frequency: on_change
+    priority: medium
+
+retrieval_strategies:
+  - strategy: semantic_search
+    description: "Use vector embeddings for semantic similarity search."
+    parameters:
+      model: "deepseek-embedder"
+      top_k: 5
+      similarity_threshold: 0.7
+
+  - strategy: keyword_search
+    description: "Fallback to keyword matching if semantic search fails."
+    parameters:
+      top_k: 3
+
+  - strategy: hybrid_search
+    description: "Combine semantic and keyword search for better results."
+    parameters:
+      weights:
+        semantic: 0.7
+        keyword: 0.3
+
+query_routing_rules:
+  - pattern: "what is *"
+    strategy: semantic_search
+    target: curriculum_content
+
+  - pattern: "how to *"
+    strategy: semantic_search
+    target: curriculum_content
+
+  - pattern: "show me *"
+    strategy: hybrid_search
+    target: external_resources
+
+  - pattern: "define *"
+    strategy: keyword_search
+    target: curriculum_content
+
+canonical_sources:
+  - domain: "google.com/arts/culture"
+    trust_score: 0.9
+    allowed: true
+
+  - domain: "youtube.com"
+    trust_score: 0.8
+    allowed: true
+    filters: ["kids", "education"]
+
+  - domain: "khanacademy.org"
+    trust_score: 0.95
+    allowed: true
+
+embedding_config:
+  model: "deepseek-embedder-v1"
+  dimensions: 768
+  normalization: true
+  metadata_fields: ["subject", "grade", "topic", "blooms_level"]
+
+indexing_performance:
+  batch_size: 100
+  max_concurrent_requests: 10
+  timeout_seconds: 30
+
+monitoring:
+  log_level: "info"
+  metrics: ["indexing_latency", "retrieval_accuracy", "query_volume"]
+  alerts:
+    - trigger: "indexing_error_rate > 5%"
+      action: "notify_admin"
+    - trigger: "retrieval_accuracy < 80%"
+      action: "retrain_model"
